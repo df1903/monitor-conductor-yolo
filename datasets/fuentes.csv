@@ -1,0 +1,5 @@
+recurso,url,revision_sha,licencia,n_archivos,bytes
+wikimedia_archie_shepp_interview_1978,https://upload.wikimedia.org/wikipedia/commons/b/b8/Archie_Shepp_interview_1978.webm,etag bf72d36ac80089cb6f048a6d8118807d,Dominio público,2,28741435
+github_Junhwipark_yolov5-seat-belt_data,https://github.com/Junhwipark/yolov5-seat-belt,6b2b1c191d768377f236ca82bb507d7a8707efd4,CC BY 4.0 (dataset Roboflow aleema/seat-belt-detection); repo AGPL-3.0,265,16415629
+mendeley_562zj8n7xf_driver_risk_behavior,https://data.mendeley.com/datasets/562zj8n7xf,87c1713ee9b036db542ebeb7cd5cf7618cc5b41e4e9286ec2741efd7985539bf,CC BY 4.0,2465,138325288
+hf_c3rl_seatbelt-detection-v2,https://huggingface.co/datasets/c3rl/seatbelt-detection-v2,5fa939d40b5f875c3b803e95fee9cafe204317da,Apache-2.0,2500,3190291282
