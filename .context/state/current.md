@@ -1,9 +1,9 @@
 # Estado actual
 
-> Foto del momento. Se sobrescribe en cada cierre de sesión; el histórico va en `handoffs/`. Última actualización: 2026-12-04.
+> Última actualización el 5 de diciembre de 2026. El histórico se conserva en `handoffs/`.
 
 ## Fase actual
-Fase 1 (celular, microsueño, bostezo, mirada, cabeceo, bebida, ausente) y Fase 2 (cinturón, `models/cinturon.pt` v2 activo) **implementadas y verificadas por consola en CPU** (sin cámara en vivo). `pytest -q`: 16 pruebas pasan. FPS (CPU libre): 13,2 con ventana y 14,3 sin ventana (meta >= 10). Detalle en `evaluacion/informe-resultados.md`.
+Fase 1 (celular, microsueño, bostezo, mirada, cabeceo, bebida, ausente) y Fase 2 (cinturón, `models/cinturon.pt` v2 activo) implementadas y verificadas por consola en CPU. Las 24 pruebas pasan. La medición del 4 de diciembre reportó 13,2 FPS con ventana y 14,3 sin ventana. El evaluador genera el informe de las tres alertas a partir de los CSV y admite una medición de FPS con ventana.
 
 ## Pendientes del USUARIO
 - [ ] Probar con cámara real (webcam o celular) y ejecutar el guion de prueba (README §5, §9 de `vision_final.md`).
@@ -25,3 +25,4 @@ Fase 1 (celular, microsueño, bostezo, mirada, cabeceo, bebida, ausente) y Fase 
 | README e informe (T11) y rendimiento (T16) | hecho |
 | Cierre de contexto (T14) | hecho |
 | Evaluación §12 con videos propios, cámara en vivo, sonido | pendiente del usuario |
+| Revisión del evaluador con Ponytail | verificada con los CSV de los clips construidos en ambos modos |

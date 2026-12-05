@@ -55,3 +55,7 @@
 - Contexto: no hay videos propios ni cámara en vivo verificada.
 - Decisión: (a) nivel fotograma con fotos reales de Mendeley (cámara lateral); (b) eventos sobre "videos construidos" con imágenes fijas y verdad por construcción; (c) evaluación §12 con videos propios = pendiente del usuario. Los resultados (a) y (b) no sustituyen (c) y no se usan para ajustar umbrales; el informe separa lo probado de lo no probado.
 - Alternativas descartadas: presentar métricas de videos construidos o del cinturón sintético como rendimiento real.
+
+## 2026-12-05 — D13 Evaluación de los tres eventos de la especificación
+
+La entrega mide celular, microsueño y falta de cinturón de forma predeterminada. Para evaluar todas las clases se usa `--todos`. Cada episodio admite una alerta del mismo video y clase desde que se cumple la duración configurada hasta un segundo después del fin anotado. Las alertas anteriores al umbral cuentan como falsas y se desglosan como anticipadas. El informe admite FPS medidos con ventana en el equipo de la demo.

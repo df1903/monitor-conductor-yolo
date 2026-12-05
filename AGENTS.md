@@ -12,7 +12,7 @@ Fase 1: celular, microsueño, bostezo, mirada, cabeceo, bebida, ausente. Fase 2:
 - Modelos: `python scripts/descargar_modelos.py`
 - Datos (~3,3 GB, idempotente): `python scripts/descargar_datos.py --todo` (o `--cinturon --mendeley --real-check --videos`)
 - Ejecutar: `python main.py` (`--camara N` | `--video ruta` | `--sin-ventana`)
-- Tests: `pytest -q` (16 pasan)
+- Tests: `pytest -q`
 - Evaluar fotogramas: `python scripts/evaluar_fotogramas.py --modo cinturon_real --splits test`
 - Evaluar: `python scripts/unir_detectados.py` y `python scripts/evaluar.py evaluacion/anotaciones.csv evaluacion/detectados.csv --minutos N`
 - Lint/format: no definido (no añadir sin aprobar)
@@ -37,6 +37,7 @@ Seguir `vision_final.md` por pasos en orden (1 entorno, 2 dependencias, 3 códig
 | Bugs ya conocidos (no los redescubras ni arregles sin que se pida) | `.context/state/known-issues.md` *(si existe)* |
 
 ## Cómo trabajar
+- Usa `ponytail` si está disponible. Reutiliza el código existente y sigue el estilo del módulo que cambias.
 - Cambios pequeños y verificables; ejecuta los tests antes de dar algo por terminado.
 - Si hay ambigüedad en el alcance, pregunta antes de implementar.
 - No añadas dependencias, carpetas de primer nivel ni abstracciones que no se hayan pedido.

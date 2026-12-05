@@ -43,7 +43,7 @@ cd vision_final
 py -3.12 -m venv .venv ; .venv\Scripts\activate
 pip install -r requirements.txt
 python main.py --video videos/demo/archie_shepp_1978.mp4     # los modelos ya vienen en models/
-pytest -q                                                  # 16 pruebas
+pytest -q                                                  # suite completa
 ```
 
 **Qué trae este repositorio y qué no:**
@@ -102,7 +102,7 @@ Si PowerShell bloquea la activación: `Set-ExecutionPolicy -Scope Process Remote
 
 `requirements.txt` fija: `ultralytics==8.4.227`, `mediapipe==1.2.3`, `numpy==2.5.5`, `PyYAML==6.0.4`, `pytest==9.2.0`. Arrastran PyTorch (CPU), OpenCV (llegan `opencv-python` y `opencv-contrib-python`, misma versión 5.1.0.95; si `import cv2` falla: `pip install opencv-contrib-python==5.1.0.95 --force-reinstall --no-deps`).
 
-**Listo cuando:** `pytest -q` dice `16 passed` (11 pruebas originales más las de `tests/test_extras.py` y `tests/test_rendimiento.py`).
+El entorno está listo cuando pasan todas las pruebas de `pytest -q`.
 
 ## 3. Descargar modelos y datos
 
@@ -256,39 +256,37 @@ python scripts/entrenar_cinturon.py
 
 ## 8. Evaluación con videos propios (§12 de `vision_final.md`)
 
-1. Graba videos nuevos que **no** hayas usado para ajustar umbrales, en `videos/prueba/` (mp4). Mínimo **10 eventos por tipo y 20 minutos** en total, con gafas, gorra, bostezos y celular en soporte. Necesitas la autorización de quien aparezca.
-2. Anota a mano en `evaluacion/anotaciones.csv` (tiempos en segundos; plantilla):
+1. Con el vehículo estacionado y autorización de quienes aparezcan, guarda en `videos/prueba/` los MP4 reservados para la evaluación final. El protocolo propone **20 minutos en total y al menos 10 episodios de cada tipo**. Incluye tramos normales, gafas, gorra, bostezos, celular en soporte y correas parecidas al cinturón. Ajusta los umbrales con grabaciones distintas.
+2. Revisa los videos y crea `evaluacion/anotaciones.csv` con una fila por episodio. Usa el nombre exacto del MP4 y marca en segundos cuándo comienza y termina la conducta, como en el ejemplo.
 
 ```csv
 video,evento,inicio,fin
 prueba01.mp4,celular,12.0,16.5
 prueba01.mp4,microsueno,40.2,43.0
-prueba01.mp4,bostezo,55.0,58.0
-prueba01.mp4,mirada,70.0,76.0
-prueba01.mp4,cabeceo,90.0,93.0
-prueba01.mp4,bebida,110.0,114.0
-prueba01.mp4,ausente,130.0,135.0
+prueba02.mp4,sin_cinturon,5.0,11.0
 ```
 
-Eventos válidos: `celular`, `microsueno`, `bostezo`, `mirada`, `cabeceo`, `bebida`, `ausente`, `sin_cinturon`.
-
-3. Ejecuta (cambia 20 por tus minutos reales):
+3. Genera las detecciones y el informe. Ambos comandos deben usar el mismo archivo de configuración empleado en la prueba. Sustituye `20` por la **duración total real** de los videos procesados, incluidos los tramos sin eventos.
 
 ```powershell
-python scripts/unir_detectados.py
-python scripts/evaluar.py evaluacion/anotaciones.csv evaluacion/detectados.csv --minutos 20
+python scripts/unir_detectados.py --config config.yaml
+python scripts/evaluar.py evaluacion/anotaciones.csv evaluacion/detectados.csv --minutos 20 --config config.yaml --informe evaluacion/resultados-finales.md
 ```
 
-`unir_detectados.py` procesa todos los mp4 de `videos/prueba/` (opciones `--carpeta`, `--salida`, `--config`). En video no hay calibración automática.
+`unir_detectados.py` procesa los MP4 sin ventana. Comprueba que todos terminen correctamente antes de evaluar. Para incluir la velocidad, mide los FPS con ventana en el equipo de la demostración y pasa el valor con `--fps`. La opción `--informe` guarda la tabla en Markdown.
+
+Por defecto se evalúan `celular`, `microsueno` y `sin_cinturon`. Revisa los tres tipos en cada video antes de interpretar la tasa conjunta de falsas alarmas. Para evaluar también `bostezo`, `mirada`, `cabeceo`, `bebida` y `ausente`, anótalos y añade `--todos`.
+
+Cada episodio que alcanza la duración configurada admite un acierto del mismo tipo y video, entre **inicio + duración** y **fin + 1 s**. La demora adicional se mide desde **inicio + duración**. Las alertas anticipadas y las duplicadas cuentan en el total de falsas alarmas. Una clase sin episodios evaluables queda sin datos para sensibilidad, y sin aciertos queda sin datos para demora.
 
 | Medida | Meta |
 |---|---|
 | Eventos detectados por tipo | Al menos 80 % |
-| Falsas alarmas (todos los tipos) | Máximo 1 cada 5 minutos |
+| Falsas alarmas de las clases evaluadas, sumadas | Máximo 1 cada 5 minutos |
 | Demora sobre el tiempo de la regla | Máximo 1 s |
-| Velocidad (FPS en pantalla con ventana) | Al menos 10 FPS (medido con CPU libre tras T16: 13,2 con ventana, cumple; antes 7,6) |
+| Velocidad de procesamiento con ventana | Al menos 10 FPS |
 
-Si no se cumplen, se reporta el resultado real. Los "videos construidos" de `videos/construidos/` (imágenes fijas) sirven para probar el flujo, **no sustituyen** esta evaluación.
+Reporta los resultados medidos, incluso cuando queden por debajo de la meta. Los clips de `videos/construidos/` repiten fotografías y sirven para comprobar el flujo del programa. Usa los videos independientes del primer paso para la validación final.
 
 ## 9. Estructura de carpetas
 
