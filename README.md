@@ -134,19 +134,20 @@ Deja los datos en `datasets/` y `videos/demo/` y escribe `datasets/fuentes.csv` 
 python main.py                           # fuente del config.yaml (cámara 0 por defecto)
 python main.py --camara 1                # otra cámara
 python main.py --video videos/demo/archie_shepp_1978.mp4
+python main.py --video http://192.168.1.5:4747/video       # cámara IP (DroidCam)
 python main.py --video ruta.mp4 --sin-ventana --silencio
 ```
 
 | Opción | Efecto |
 |---|---|
 | `--camara N` | Índice de cámara (se abre con el backend DirectShow de Windows) |
-| `--video RUTA` | Procesa un archivo en lugar de la cámara |
+| `--video RUTA` | Procesa un archivo o una cámara IP: URL `rtsp://`, `rtmp://` o `http://` (MJPEG) |
 | `--sin-ventana` | Solo procesa y registra (sin ventana de OpenCV) |
 | `--silencio` | Fuerza sin pitido ni voz (útil en lotes) |
 | `--config RUTA` | Usa otro archivo de configuración |
 
 - **Teclas** (con ventana): `q` cierra, `c` recalibra.
-- **Calibración:** en vivo, los primeros 5 s (`calibracion_s`) toman como base de giro y cabeceo la posición actual: **mira al frente**. En archivos de video no hay calibración automática; solo si pulsas `c`. Por eso, graba los videos de evaluación mirando de frente a la cámara.
+- **Calibración:** en vivo (cámara local o IP), los primeros 5 s (`calibracion_s`) toman como base de giro y cabeceo la posición actual: **mira al frente**. En archivos de video no hay calibración automática; solo si pulsas `c`. Por eso, graba los videos de evaluación mirando de frente a la cámara.
 - **Salidas:** cada ejecución crea `salidas/AAAAMMDD_HHMMSS/` con `eventos.csv`, `capturas/` (un jpg por evento) y `resumen.txt` (duración, eventos, riesgo máximo y FPS medio de procesamiento). Si dos ejecuciones caen en el mismo segundo, la segunda añade sufijo `_1`, `_2`...
 - Las capturas contienen fotogramas de quien aparezca en el video: **no las publiques** si hay personas reales.
 
@@ -154,6 +155,21 @@ python main.py --video ruta.mp4 --sin-ventana --silencio
 
 - **Android con Windows 11:** en Enlace Móvil, administra los dispositivos, vincula el celular y activa "Usar como cámara conectada". Guía: <https://support.microsoft.com/windows/apps/phonelink/use-your-mobile-device-s-camera>
 - **iPhone, o Android con otra versión de Windows:** instala Iriun Webcam en el celular y en el PC (<https://iriun.github.io/>). USB responde mejor que wifi.
+
+### Cámara IP con DroidCam
+
+DroidCam expone el celular como stream MJPEG por wifi; no hace falta el cliente de PC ni un índice de cámara:
+
+1. Instala DroidCam en el celular y conecta el celular y el PC a la misma red wifi.
+2. Abre la app: muestra una IP y el puerto (4747), por ejemplo `192.168.1.5:4747`.
+3. En el PC, comprueba que responde (o ábrelo en el navegador): `http://192.168.1.5:4747/video`.
+4. Ejecuta:
+
+```powershell
+python main.py --video http://192.168.1.5:4747/video
+```
+
+No uses `--camara` con esto. Si Windows pregunta por el firewall, permite Python en redes privadas. La URL también sirve en `fuente` de `config.yaml`. Es una fuente en vivo: calibra al arrancar y usa el reloj para los tiempos. Si el stream se corta, el programa termina e informa "Se perdió la conexión con la cámara." (no reintenta solo).
 
 Para ver qué índices de cámara existen:
 
