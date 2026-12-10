@@ -15,3 +15,7 @@ datasets/**/*.cache
 *.part
 salidas/tmp/
 # modelos y videos pequenos SI se versionan
+
+.DS_Store
+guion.md
+.commandcode

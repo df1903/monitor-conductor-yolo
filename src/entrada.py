@@ -1,14 +1,30 @@
-"""Entrada de video: camara en vivo o archivo."""
+"""Entrada de video: camara en vivo, camara IP o archivo."""
 import sys
 import time
 
 import cv2
 
+ESQUEMAS_RED = ("rtsp://", "rtmp://", "http://", "https://")
+TIMEOUT_MS = 10000
+
+
+def es_url(fuente):
+    """True si la fuente es una camara IP (RTSP o MJPEG por HTTP)."""
+    return isinstance(fuente, str) and fuente.lower().startswith(ESQUEMAS_RED)
+
 
 class Entrada:
     def __init__(self, fuente):
-        self.en_vivo = isinstance(fuente, int)
-        if self.en_vivo and sys.platform == "win32":
+        url = es_url(fuente)
+        self.en_vivo = isinstance(fuente, int) or url
+        if url:
+            self.cap = cv2.VideoCapture(fuente, cv2.CAP_FFMPEG, [
+                cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, TIMEOUT_MS,
+                cv2.CAP_PROP_READ_TIMEOUT_MSEC, TIMEOUT_MS,
+            ])
+            if self.cap.isOpened():
+                self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        elif self.en_vivo and sys.platform == "win32":
             self.cap = cv2.VideoCapture(fuente, cv2.CAP_DSHOW)
         else:
             self.cap = cv2.VideoCapture(fuente)

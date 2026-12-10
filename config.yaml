@@ -1,4 +1,4 @@
-fuente: 0                 # 0, 1, 2 = camara; o ruta "videos/prueba.mp4"
+fuente: 0                 # 0, 1, 2 = camara; ruta "videos/prueba.mp4"; o URL "http://IP:4747/video" / "rtsp://IP:554/..."
 espejo: false             # true para ver la imagen como en un espejo
 zona_conductor: [0.0, 0.0, 1.0, 1.0]   # x1, y1, x2, y2 en proporcion de la imagen
 

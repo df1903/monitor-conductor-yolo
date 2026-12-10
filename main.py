@@ -22,7 +22,7 @@ GRAVES = {"microsueno", "cabeceo"}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
-    ap.add_argument("--video", help="archivo de video")
+    ap.add_argument("--video", help="archivo de video o URL (rtsp://, http://)")
     ap.add_argument("--camara", type=int, help="indice de camara")
     ap.add_argument("--sin-ventana", action="store_true", help="solo procesar y registrar")
     ap.add_argument("--silencio", action="store_true", help="sin pitido ni voz")
@@ -62,6 +62,8 @@ def _procesar(args, cfg, entrada, detector, rostro, motor, medidor, alertas, reg
         while True:
             frame, t_nuevo = entrada.leer()
             if frame is None:
+                if entrada.en_vivo:
+                    print("Se perdió la conexión con la cámara.")
                 break
             t = t_nuevo
             if cfg["espejo"]:
